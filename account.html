@@ -1,0 +1,119 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <meta name="theme-color" content="#f5f4ef" />
+    <title>Member account — Hunger Strike</title>
+    <link rel="icon" href="/assets/mark.svg" type="image/svg+xml" />
+    <link rel="stylesheet" href="/styles.css" />
+    <link rel="stylesheet" href="/account.css" />
+    <script src="/account.js" defer></script>
+  </head>
+  <body class="account-body">
+    <a class="skip-link" href="#account-main">Skip to account</a>
+    <header class="account-header">
+      <a class="brand" href="/">
+        <img src="/assets/mark.svg" width="38" height="38" alt="" />
+        <span class="brand-name">HUNGER <span class="brand-amp">STRIKE</span></span>
+      </a>
+      <a class="account-back" href="/">← Back to website</a>
+    </header>
+    <main class="account-main" id="account-main">
+      <section class="account-card" id="auth-card">
+        <div class="account-emblem" aria-hidden="true">✳</div>
+        <p class="eyebrow"><span class="eyebrow-line"></span> Hunger Strike community</p>
+        <h1 id="account-title">Your curiosity has a home.</h1>
+        <p class="account-intro" id="account-intro">Sign in or create your free member account to save your interests and hear about future community benefits.</p>
+        <div class="account-tabs" role="tablist" aria-label="Account options">
+          <button class="account-tab is-active" id="signin-tab" type="button" role="tab" aria-selected="true" aria-controls="signin-panel">Sign in</button>
+          <button class="account-tab" id="signup-tab" type="button" role="tab" aria-selected="false" aria-controls="signup-panel">Create account</button>
+        </div>
+        <div class="account-alert" id="account-alert" role="alert" aria-live="polite"></div>
+        <form class="account-form" id="signin-panel" role="tabpanel" aria-labelledby="signin-tab">
+          <label for="signin-email">Email address</label>
+          <input id="signin-email" name="email" type="email" autocomplete="username" required />
+          <label for="signin-password">Password</label>
+          <input id="signin-password" name="password" type="password" autocomplete="current-password" required />
+          <button class="account-text-button forgot-password" id="forgot-password" type="button">Forgot your password?</button>
+          <button class="button button-dark account-submit" type="submit">Sign in <span aria-hidden="true">→</span></button>
+          <p class="account-helper">A five-digit email code is required each time you sign in. Verified admin accounts open the secure dashboard automatically.</p>
+        </form>
+        <form class="account-form" id="signup-panel" role="tabpanel" aria-labelledby="signup-tab" hidden>
+          <label for="signup-email">Email address</label>
+          <input id="signup-email" name="email" type="email" autocomplete="email" required />
+          <label for="signup-password">Create a password</label>
+          <input id="signup-password" name="password" type="password" minlength="14" autocomplete="new-password" required />
+          <small class="password-hint">Use at least 14 characters.</small>
+          <fieldset class="interest-picker">
+            <legend>What are you curious about? <span>Choose any</span></legend>
+            <label><input type="checkbox" name="goals" value="ai" /> LLMs &amp; models</label>
+            <label><input type="checkbox" name="goals" value="agents" /> MCP, prompts &amp; agent tools</label>
+            <label><input type="checkbox" name="goals" value="onion" /> Onion services &amp; Tor</label>
+            <label><input type="checkbox" name="goals" value="security" /> Cybersecurity: attack &amp; defense</label>
+            <label><input type="checkbox" name="goals" value="marketing" /> Digital marketing</label>
+            <label><input type="checkbox" name="goals" value="privacy" /> Privacy</label>
+            <label><input type="checkbox" name="goals" value="blockchain" /> Blockchain</label>
+            <label><input type="checkbox" name="goals" value="workshops" /> Workshops</label>
+          </fieldset>
+          <label class="account-consent"><input name="consent" type="checkbox" required /> I agree that Hunger Strike may email me community updates when email delivery is available.</label>
+          <label class="account-honeypot" aria-hidden="true">Leave this blank<input name="website" type="text" tabindex="-1" autocomplete="off" /></label>
+          <button class="button button-dark account-submit" type="submit">Join the community <span aria-hidden="true">→</span></button>
+          <p class="account-helper">We’ll verify your email before creating your free account. Admin access is enabled separately by the site owner after verification.</p>
+        </form>
+        <div class="oauth-options" id="oauth-options" hidden>
+          <span class="oauth-divider">OR CONTINUE WITH</span>
+          <a class="oauth-button" id="google-signin" href="/auth/google" hidden>Continue with Google</a>
+          <a class="oauth-button" id="github-signin" href="/auth/github" hidden>Continue with GitHub</a>
+        </div>
+        <form class="account-form" id="verification-panel" hidden>
+          <p class="account-helper" id="verification-message">Enter the five-digit code sent to your email.</p>
+          <label for="verification-code">Email verification code</label>
+          <input id="verification-code" name="code" inputmode="numeric" pattern="[0-9]{5}" maxlength="5" autocomplete="one-time-code" required />
+          <button class="button button-dark account-submit" type="submit">Verify and continue <span aria-hidden="true">→</span></button>
+          <button class="account-text-button" id="verification-back" type="button">Back to sign in</button>
+        </form>
+        <form class="account-form" id="reset-panel" hidden>
+          <p class="account-helper" id="reset-message">Enter the email address linked to your member account.</p>
+          <label for="reset-email">Email address</label>
+          <input id="reset-email" name="email" type="email" autocomplete="email" required />
+          <div id="reset-code-fields" hidden>
+            <label for="reset-code">Five-digit email code</label>
+            <input id="reset-code" name="code" inputmode="numeric" pattern="[0-9]{5}" maxlength="5" autocomplete="one-time-code" />
+            <label for="reset-password">New password</label>
+            <input id="reset-password" name="password" type="password" minlength="14" autocomplete="new-password" />
+          </div>
+          <button class="button button-dark account-submit" id="reset-submit" type="submit">Send reset code <span aria-hidden="true">→</span></button>
+          <button class="account-text-button" id="reset-back" type="button">Back to sign in</button>
+        </form>
+      </section>
+
+      <section class="account-card member-card" id="member-card" hidden>
+        <div class="account-emblem" aria-hidden="true">✳</div>
+        <p class="eyebrow"><span class="eyebrow-line"></span> Your member account</p>
+        <h1>Welcome to the community.</h1>
+        <p class="account-intro">Signed in as <strong id="member-email"></strong></p>
+        <div class="account-alert" id="member-alert" role="status" aria-live="polite"></div>
+        <form id="member-preferences">
+          <fieldset class="interest-picker">
+            <legend>Your interests <span>Update anytime</span></legend>
+            <label><input type="checkbox" name="goals" value="ai" /> LLMs &amp; models</label>
+            <label><input type="checkbox" name="goals" value="agents" /> MCP, prompts &amp; agent tools</label>
+            <label><input type="checkbox" name="goals" value="onion" /> Onion services &amp; Tor</label>
+            <label><input type="checkbox" name="goals" value="security" /> Cybersecurity: attack &amp; defense</label>
+            <label><input type="checkbox" name="goals" value="marketing" /> Digital marketing</label>
+            <label><input type="checkbox" name="goals" value="privacy" /> Privacy</label>
+            <label><input type="checkbox" name="goals" value="blockchain" /> Blockchain</label>
+            <label><input type="checkbox" name="goals" value="workshops" /> Workshops</label>
+          </fieldset>
+          <button class="button button-dark account-submit" type="submit">Save interests <span aria-hidden="true">→</span></button>
+        </form>
+        <p class="member-note">Your community membership is free. Future goals, discounts, and member benefits are not active yet.</p>
+        <p class="member-note" id="member-updates-status">Checking community email status…</p>
+        <p class="member-note">Your account includes access to the AI learning guide on the <a href="/#agents">Hunger Strike website</a>.</p>
+        <div class="member-actions"><button class="account-text-button" id="signout-button" type="button">Sign out</button><button class="account-text-button account-danger" id="unsubscribe-button" type="button">Unsubscribe from community updates</button></div>
+      </section>
+    </main>
+    <footer class="account-footer">HUNGER STRIKE <span>•</span> STAY CURIOUS</footer>
+  </body>
+</html>

@@ -1,0 +1,159 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <meta name="theme-color" content="#f5f4ef" />
+    <title>Admin dashboard — Hunger Strike</title>
+    <link rel="icon" href="/assets/mark.svg" type="image/svg+xml" />
+    <link rel="stylesheet" href="/styles.css" />
+    <link rel="stylesheet" href="/admin.css" />
+    <script src="/admin.js" defer></script>
+  </head>
+  <body class="manager-body">
+    <a class="skip-link" href="#manager-main">Skip to manager</a>
+    <header class="manager-header">
+      <a class="brand" href="/">
+        <img src="/assets/mark.svg" width="36" height="36" alt="" />
+        <span class="brand-name">HUNGER <span class="brand-amp">STRIKE</span></span>
+      </a>
+      <div class="manager-header-actions"><span class="admin-identity" id="admin-identity"></span><a class="manager-view-link" href="/">View website <span>↗</span></a><button class="manager-logout" id="logout-button" type="button">Sign out</button></div>
+    </header>
+    <main class="manager-layout" id="manager-main">
+      <aside class="manager-sidebar">
+        <p class="manager-overline">SECURE WORKSPACE</p>
+        <h1>Admin dashboard</h1>
+        <p class="manager-intro">Manage the Hunger Strike community, resources, and members.</p>
+        <nav class="manager-nav" aria-label="Manager sections">
+          <a class="is-current" href="#site-settings-manager"><span>✎</span> Site copy</a>
+          <a href="#topics-manager"><span>◈</span> Topics <b id="topic-count">0</b></a>
+          <a href="#posts-manager"><span>✳</span> Posts <b id="post-count">0</b></a>
+          <a href="#resources-manager"><span>↗</span> Resources <b id="resource-count">0</b></a>
+          <a href="#social-manager"><span>◎</span> Social links</a>
+          <a href="#subscribers-manager"><span>✳</span> Subscribers <b id="subscriber-count">0</b></a>
+        </nav>
+        <div class="manager-sidebar-note">
+          <span>i</span>
+          <p>Changes are stored in the site database. Subscriber emails are visible only to signed-in admins.</p>
+        </div>
+      </aside>
+
+      <div class="manager-content">
+        <div class="manager-welcome">
+          <div><p class="manager-overline">YOUR EDITORIAL DESK</p><h2>Make it yours.</h2><p>Manage content and grow your community.</p></div>
+          <a class="button button-dark" href="/#topics">Preview website <span>↗</span></a>
+        </div>
+        <div class="manager-status" id="manager-status" role="status" aria-live="polite"></div>
+
+        <section class="manager-panel" id="site-settings-manager">
+          <div class="manager-panel-heading"><div><p class="manager-overline">01 / WEBSITE</p><h2>Homepage copy</h2><p>Update key public-facing messages without editing files.</p></div></div>
+          <form class="manager-form" id="site-settings-form">
+            <div class="form-grid">
+              <label class="form-span">Announcement bar<input data-site-setting="announcement" maxlength="140" required /></label>
+              <label class="form-span">Hero eyebrow<input data-site-setting="hero_eyebrow" maxlength="100" required /></label>
+              <label>Hero title — first line<input data-site-setting="hero_title_first" maxlength="60" required /></label>
+              <label>Hero title — second line<input data-site-setting="hero_title_second" maxlength="60" required /></label>
+              <label class="form-span">Hero introduction<textarea data-site-setting="hero_intro" rows="3" maxlength="500" required></textarea></label>
+              <label>Newsletter title — first line<input data-site-setting="newsletter_title_first" maxlength="60" required /></label>
+              <label>Newsletter title — second line<input data-site-setting="newsletter_title_second" maxlength="60" required /></label>
+              <label class="form-span">Newsletter introduction<textarea data-site-setting="newsletter_intro" rows="3" maxlength="500" required></textarea></label>
+              <label class="form-span">About Hunger Strike<textarea data-site-setting="about" rows="4" maxlength="800" required></textarea></label>
+            </div>
+            <p class="form-hint">Copy is plain text; HTML and scripts are never executed.</p>
+            <div class="form-actions"><button class="manager-button manager-button-primary" type="submit">Save homepage copy</button></div>
+          </form>
+        </section>
+
+        <section class="manager-panel" id="topics-manager">
+          <div class="manager-panel-heading"><div><p class="manager-overline">02 / CONTENT</p><h2>Topics</h2><p>Add, edit, or remove a topic from your homepage.</p></div><button class="manager-button manager-button-primary" id="add-topic-button" type="button">＋ Add a topic</button></div>
+          <form class="manager-form" id="topic-form" hidden>
+            <input id="topic-id" type="hidden" />
+            <div class="form-grid">
+              <label>Topic name<input id="topic-title" name="title" maxlength="60" placeholder="e.g. Responsible AI" required /></label>
+              <label>Section<select id="topic-category" name="category" required>
+                <option value="ai">LLMs &amp; models</option><option value="agents">MCP, prompts &amp; agent tools</option><option value="onion">Onion services &amp; Tor</option><option value="security">Cybersecurity: attack &amp; defense</option><option value="marketing">Digital marketing</option><option value="privacy">Privacy</option><option value="blockchain">Blockchain</option><option value="workshops">Workshops</option>
+              </select></label>
+              <label class="form-span">Short description<textarea id="topic-description" name="description" rows="3" maxlength="180" required></textarea></label>
+              <label>Icon or symbol<input id="topic-icon" name="icon" maxlength="8" placeholder="✳" /></label>
+            </div>
+            <div class="form-actions"><button class="manager-button manager-button-primary" type="submit">Save topic</button><button class="manager-button manager-button-secondary" id="cancel-topic-button" type="button">Cancel</button></div>
+          </form>
+          <div class="managed-list" id="managed-topics"></div>
+        </section>
+
+        <section class="manager-panel" id="posts-manager">
+          <div class="manager-panel-heading"><div><p class="manager-overline">03 / EDITORIAL</p><h2>Posts</h2><p>Write, edit, and publish stories on your homepage. Published AI and agent posts also update the AI learning cards—no coding needed.</p></div><button class="manager-button manager-button-primary" id="add-post-button" type="button">＋ Write a post</button></div>
+          <form class="manager-form" id="post-form" hidden>
+            <input id="post-id" type="hidden" />
+            <div class="form-grid">
+              <label>Post title<input id="post-title" maxlength="120" required /></label>
+              <label>Topic<select id="post-category" required><option value="ai">LLMs &amp; models</option><option value="agents">MCP, prompts &amp; agent tools</option><option value="onion">Onion services &amp; Tor</option><option value="security">Cybersecurity: attack &amp; defense</option><option value="marketing">Digital marketing</option><option value="privacy">Privacy</option><option value="blockchain">Blockchain</option><option value="workshops">Workshops</option></select></label>
+              <label class="form-span">Short summary<textarea id="post-excerpt" rows="2" maxlength="280" required></textarea></label>
+              <label class="form-span">Story<textarea id="post-body" rows="10" maxlength="20000" required></textarea></label>
+              <label>Publishing status<select id="post-status" required><option value="draft">Draft — only visible to admins</option><option value="published">Published — visible on the homepage</option></select></label>
+            </div>
+            <p class="form-hint">Separate paragraphs with a blank line. Post text is displayed as plain text.</p>
+            <div class="form-actions"><button class="manager-button manager-button-primary" type="submit">Save post</button><button class="manager-button manager-button-secondary" id="cancel-post-button" type="button">Cancel</button></div>
+          </form>
+          <div class="managed-list" id="managed-posts"></div>
+          <div class="manager-empty" id="post-empty">No posts yet. Write a story to start your editorial library.</div>
+        </section>
+
+        <section class="manager-panel" id="resources-manager">
+          <div class="manager-panel-heading"><div><p class="manager-overline">04 / LEARNING LIBRARY</p><h2>Resources &amp; files</h2><p>Add, edit, or remove the links and files shown on the site—no coding needed.</p></div></div>
+          <form class="manager-form" id="resource-form">
+            <input id="resource-id" type="hidden" />
+            <div class="form-grid">
+              <label>Resource title<input id="resource-title" maxlength="80" required /></label>
+              <label>Topic<select id="resource-category" required><option value="ai">LLMs &amp; models</option><option value="agents">MCP, prompts &amp; agent tools</option><option value="onion">Onion services &amp; Tor</option><option value="security">Cybersecurity: attack &amp; defense</option><option value="marketing">Digital marketing</option><option value="privacy">Privacy</option><option value="blockchain">Blockchain</option><option value="workshops">Workshops</option></select></label>
+              <label class="form-span">Description<textarea id="resource-description" rows="2" maxlength="180" required></textarea></label>
+              <label>External link <span class="field-optional">(optional)</span><input id="resource-url" type="url" placeholder="https://example.com/learn" /></label>
+              <label>Source name <span class="field-optional">(optional)</span><input id="resource-source" maxlength="120" placeholder="e.g. MDN" /></label>
+              <label id="resource-file-field">Upload a file <span class="field-optional">(optional, max 5 MB)</span><input id="resource-file" type="file" accept=".pdf,.md,.txt,.csv,.png,.jpg,.jpeg,.webp,.zip" /></label>
+            </div>
+            <p class="form-hint">Attachments are stored on the server. Do not upload private or sensitive files.</p>
+            <div class="form-actions"><button class="manager-button manager-button-primary" id="resource-submit" type="submit">Add resource</button><button class="manager-button manager-button-secondary" id="cancel-resource-button" type="button" hidden>Cancel edit</button></div>
+          </form>
+          <div class="managed-list" id="managed-resources"></div>
+          <div class="manager-empty" id="resource-empty">No extra resources yet. Add a link or upload a file above.</div>
+        </section>
+
+        <section class="manager-panel" id="social-manager">
+          <div class="manager-panel-heading"><div><p class="manager-overline">05 / COMMUNITY</p><h2>Social links</h2><p>Point your community cards to your official profiles.</p></div></div>
+          <form class="manager-form" id="social-form">
+            <div class="form-grid">
+              <label>LinkedIn profile<input data-social-input="linkedin" type="url" placeholder="https://www.linkedin.com/company/your-brand" /></label>
+              <label>YouTube channel<input data-social-input="youtube" type="url" placeholder="https://www.youtube.com/@your-brand" /></label>
+              <label>Instagram profile<input data-social-input="instagram" type="url" placeholder="https://www.instagram.com/your-brand" /></label>
+              <label>X profile<input data-social-input="x" type="url" placeholder="https://x.com/your-brand" /></label>
+            </div>
+            <p class="form-hint">Use your own HTTPS profile addresses.</p>
+            <div class="form-actions"><button class="manager-button manager-button-primary" type="submit">Save social links</button></div>
+          </form>
+        </section>
+
+        <section class="manager-panel" id="subscribers-manager">
+          <div class="manager-panel-heading"><div><p class="manager-overline">06 / COMMUNITY MEMBERS</p><h2>Subscribers</h2><p>People who asked to receive Hunger Strike community emails.</p></div><button class="manager-button manager-button-secondary" id="export-subscribers" type="button">Export CSV ↓</button></div>
+          <div class="subscriber-notice">Community access is free. Future goals, discounts, and member benefits are planned and are not active yet.</div>
+          <div class="email-delivery-status" id="email-delivery-status" role="status">Checking email delivery…</div>
+          <form class="update-composer" id="update-form">
+            <label for="update-subject">Email subject</label>
+            <input id="update-subject" maxlength="120" required placeholder="A useful update from Hunger Strike" />
+            <label for="update-message">Your community update</label>
+            <textarea id="update-message" maxlength="6000" rows="5" required placeholder="Write a helpful update for members who opted in to emails."></textarea>
+            <div class="update-actions"><small>Sent only to active community subscribers.</small><button class="manager-button manager-button-primary" id="send-update-button" type="submit">Send update</button></div>
+            <p class="update-result" id="update-result" role="status" aria-live="polite"></p>
+          </form>
+          <div class="subscriber-table-wrap">
+            <table class="subscriber-table">
+              <thead><tr><th>Email</th><th>Interests</th><th>Joined</th><th>Status</th><th><span class="sr-only">Actions</span></th></tr></thead>
+              <tbody id="subscriber-rows"></tbody>
+            </table>
+          </div>
+          <div class="manager-empty" id="subscriber-empty">No subscribers yet. New community sign-ups will appear here.</div>
+        </section>
+        <footer class="manager-footer">HUNGER STRIKE <span>•</span> ADMIN DASHBOARD</footer>
+      </div>
+    </main>
+  </body>
+</html>
