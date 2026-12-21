@@ -2,6 +2,8 @@
 
 This repository contains the application source. GitHub Pages cannot run the Python backend, so the admin dashboard, member accounts, and subscriber features require a Python web host with persistent storage. Do not treat a temporary preview or an ephemeral filesystem as a production home for member data.
 
+For the Cloudflare file map and a clear list of migration work, see [CLOUDFLARE.md](CLOUDFLARE.md). Cloudflare Pages alone will not run the current Python backend.
+
 ## Required configuration
 
 Set these values in your host's private environment settings, not in source files:

@@ -16,6 +16,8 @@ Create a free account to save the topics you care about, keep your interests up 
 
 Discounts and other member benefits are ideas for the future; they are not available yet.
 
+See [Cloudflare deployment notes](CLOUDFLARE.md) for the current file-to-service map and the backend migration still required before a Cloudflare-only launch.
+
 Members can use the AI learning guide for questions about LLMs, models, prompts, MCP, agent skills, modes, tools, Tor, cybersecurity, privacy, and workshops. It provides explanations, not actions on your behalf.
 
 Hunger Strike is here to make knowledge easier to reach, especially for people who are looking for a welcoming place to start. We hope this community helps people learn, find support, and build a brighter future together.
