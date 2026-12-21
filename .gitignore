@@ -1,5 +1,7 @@
 /data/
 /.env
 /.env.*
+/cloudflare/.dev.vars
+/cloudflare/.wrangler/
 __pycache__/
 *.py[cod]

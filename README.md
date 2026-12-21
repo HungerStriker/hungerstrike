@@ -16,7 +16,7 @@ Create a free account to save the topics you care about, keep your interests up 
 
 Discounts and other member benefits are ideas for the future; they are not available yet.
 
-See [Cloudflare deployment notes](CLOUDFLARE.md) for the current file-to-service map and the backend migration still required before a Cloudflare-only launch.
+See [Cloudflare deployment notes](CLOUDFLARE.md) for the file-to-service map and the separate Worker/D1/R2 project prepared for a future launch.
 
 Members can use the AI learning guide for questions about LLMs, models, prompts, MCP, agent skills, modes, tools, Tor, cybersecurity, privacy, and workshops. It provides explanations, not actions on your behalf.
 

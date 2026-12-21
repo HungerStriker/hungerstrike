@@ -1,0 +1,6 @@
+ADMIN_EMAIL=your-admin-email@example.com
+EMAIL_FROM=Hunger Strike <verified-sender@example.com>
+PUBLIC_BASE_URL=https://your-domain.example
+APP_SECRET=replace-with-a-random-value-at-least-32-characters
+BOOTSTRAP_TOKEN=replace-with-a-different-random-value-at-least-32-characters
+EMAIL_API_KEY=replace-with-your-email-provider-api-key

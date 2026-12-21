@@ -1,0 +1,61 @@
+.detail-header { position: sticky; }
+.detail-nav { display: flex; align-items: center; gap: 23px; }
+.detail-nav > a { color: #505b54; font-size: 13px; font-weight: 600; }
+.detail-main { min-height: 72vh; padding-top: 37px; padding-bottom: 90px; }
+.detail-back { display: inline-block; color: #587d2f; font-size: 13px; font-weight: 700; }
+.detail-hero { max-width: 800px; padding-block: 74px 48px; }
+.detail-hero h1, .post-article h1 { margin: 20px 0 16px; font: 650 clamp(38px, 6vw, 68px)/1.07 var(--font-display); letter-spacing: -.065em; }
+.detail-hero h1 { color: var(--ink); }
+.detail-lede, .post-excerpt { max-width: 670px; color: var(--ink-soft); font-size: 18px; line-height: 1.65; }
+.detail-admin-note { max-width: 670px; margin-top: 27px; padding: 14px 17px; color: var(--ink-soft); background: var(--paper-deep); border-left: 2px solid var(--green-deep); font-size: 13px; line-height: 1.65; }
+.detail-section { padding-top: 33px; margin-top: 21px; border-top: 1px solid var(--line); }
+.detail-section-heading { margin-bottom: 24px; }
+.detail-section-heading h2 { margin: 10px 0 0; font: 600 clamp(28px, 4vw, 40px)/1.15 var(--font-display); letter-spacing: -.05em; }
+.detail-card-grid { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 13px; }
+.detail-story-card, .detail-resource-card { min-width: 0; min-height: 190px; padding: 20px; display: flex; flex-direction: column; color: var(--ink); background: #fbfaf6; border: 1px solid var(--line); border-radius: 4px; transition: transform .2s ease, box-shadow .2s ease; }
+.detail-story-card:hover, .detail-resource-card:hover { transform: translateY(-3px); box-shadow: 0 10px 25px rgb(23 36 30 / 9%); }
+.detail-card-meta { color: #65715f; font: 11px var(--font-mono); letter-spacing: .07em; text-transform: uppercase; }
+.detail-story-card h3, .detail-resource-card h3 { margin: 18px 0 8px; font: 700 20px/1.2 var(--font-display); letter-spacing: -.035em; }
+.detail-story-card p, .detail-resource-card p { margin: 0; color: var(--ink-soft); font-size: 14px; line-height: 1.65; }
+.detail-card-action { margin-top: auto; padding-top: 18px; color: #587d2f; font-size: 13px; font-weight: 700; }
+.pagination { display: flex; align-items: center; justify-content: center; gap: 12px; margin-top: 28px; }
+.pagination a, .pagination span { min-width: 38px; min-height: 38px; padding: 9px 12px; display: inline-grid; place-items: center; color: var(--ink); border: 1px solid var(--line); border-radius: 3px; font-size: 13px; }
+.pagination a:hover, .pagination .is-current { color: var(--paper); background: var(--ink); }
+.pagination .is-disabled { opacity: .45; }
+.detail-empty { padding: 20px; color: var(--ink-soft); background: var(--paper-deep); font-size: 14px; }
+.post-page { max-width: 940px; }
+.post-article { max-width: 760px; padding-block: 48px 45px; }
+.post-article h1 { font-size: clamp(38px, 6vw, 64px); }
+.post-excerpt { margin-bottom: 32px; font-size: 20px; }
+.post-body { color: var(--ink); font-size: 17px; line-height: 1.9; white-space: pre-wrap; overflow-wrap: anywhere; }
+.related-section { margin-top: 15px; }
+body.night-theme .detail-nav > a { color: #d3ddd0; }
+body.night-theme .detail-admin-note,
+body.night-theme .detail-empty { color: #c3cec1; background: #1b291e; }
+body.night-theme .detail-story-card,
+body.night-theme .detail-resource-card { color: var(--ink); background: #19241b; border-color: var(--line); }
+body.night-theme .detail-story-card p,
+body.night-theme .detail-resource-card p,
+body.night-theme .detail-lede,
+body.night-theme .post-excerpt,
+body.night-theme .post-body { color: #c4cec2; }
+body.night-theme .detail-card-meta { color: #c0d0b9; }
+body.night-theme .detail-back,
+body.night-theme .detail-card-action { color: var(--green); }
+body.night-theme .pagination a:hover,
+body.night-theme .pagination .is-current { color: #17241e; background: var(--green); }
+
+@media (max-width: 760px) {
+  .detail-card-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+  .detail-hero { padding-block: 53px 35px; }
+}
+@media (max-width: 560px) {
+  .detail-nav { gap: 11px; }
+  .detail-nav > a { font-size: 12px; }
+  .detail-nav .theme-toggle { font-size: 12px; }
+  .detail-main { padding-top: 25px; padding-bottom: 60px; }
+  .detail-card-grid { grid-template-columns: 1fr; }
+  .detail-hero h1, .post-article h1 { font-size: 40px; }
+  .detail-lede, .post-excerpt { font-size: 16px; }
+  .post-body { font-size: 16px; }
+}

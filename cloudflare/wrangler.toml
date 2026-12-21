@@ -1,0 +1,32 @@
+name = "hunger-strike"
+main = "src/index.js"
+compatibility_date = "2025-03-01"
+workers_dev = true
+
+[assets]
+directory = "./public"
+binding = "ASSETS"
+run_worker_first = [
+  "/api/*",
+  "/topics/*",
+  "/posts/*",
+  "/admin",
+  "/admin/",
+  "/admin.html",
+  "/account",
+  "/account/",
+  "/uploads/*",
+]
+
+[[d1_databases]]
+binding = "DB"
+database_name = "hunger-strike"
+database_id = "REPLACE_WITH_D1_DATABASE_ID"
+migrations_dir = "migrations"
+
+[[r2_buckets]]
+binding = "UPLOADS"
+bucket_name = "hunger-strike-uploads"
+
+[vars]
+EMAIL_API_URL = "https://api.resend.com/emails"
